@@ -1,6 +1,6 @@
 export type { User, UserLevel } from './user'
 export type { Deck, DeckVisibility, DeckProgress } from './deck'
 export type { Flashcard, DifficultyLevel, MasteryLevel } from './flashcard'
-export type { StudySession, StudyMode, ReviewRating } from './studySession'
+export type { StudySession, StudyMode, ReviewRating, CardResult } from './studySession'
 export type { Achievement, AchievementTier } from './achievement'
 export type { Category } from './category'
