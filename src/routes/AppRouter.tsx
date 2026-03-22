@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ROUTES } from '@/constants/routes'
+import { useScrollToTop } from '@/hooks/useScrollToTop'
 
 import PublicLayout from '@/layouts/PublicLayout'
 import AuthLayout from '@/layouts/AuthLayout'
@@ -23,9 +24,15 @@ import ProfilePage from '@/pages/ProfilePage'
 import PricingPage from '@/pages/PricingPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
+function ScrollToTop() {
+  useScrollToTop()
+  return null
+}
+
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         {/* Public routes */}
         <Route element={<PublicLayout />}>

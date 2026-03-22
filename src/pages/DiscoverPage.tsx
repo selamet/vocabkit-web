@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Search, SlidersHorizontal, X, Compass } from 'lucide-react'
 import { discoveryService } from '@/services/discoveryService'
@@ -21,6 +22,7 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
 ]
 
 export default function DiscoverPage() {
+  usePageTitle('Discover')
   const [query,      setQuery]      = useState('')
   const [categoryId, setCategoryId] = useState<string>('')
   const [language,   setLanguage]   = useState<string>('')

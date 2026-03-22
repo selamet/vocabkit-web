@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { Flame, Zap, BookOpen, Calendar, Trophy } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { achievementService } from '@/services/achievementService'
@@ -39,6 +40,8 @@ export default function ProfilePage() {
   const { user } = useAuthStore()
   const { data: achievements, loading: achLoading }  = useAsync(() => achievementService.getAll())
   const { data: sessions,     loading: sessLoading }  = useAsync(() => studyService.getSessions())
+
+  usePageTitle(user ? `${user.name}'s Profile` : 'Profile')
 
   if (!user) return null
 

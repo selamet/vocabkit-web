@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { deckService } from '@/services/deckService'
 import { studyService } from '@/services/studyService'
 import { achievementService } from '@/services/achievementService'
@@ -24,6 +25,8 @@ export default function DashboardPage() {
   const { data: achievements, loading: achievementsLoading } = useAsync(() => achievementService.getAll())
 
   const loading = decksLoading || allDecksLoading || sessionsLoading || achievementsLoading
+
+  usePageTitle('Dashboard')
 
   if (!user) return null
 

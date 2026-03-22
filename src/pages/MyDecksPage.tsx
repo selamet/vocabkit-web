@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { usePageTitle } from '@/hooks/usePageTitle'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, BookOpen, Globe, Lock, Search, LayoutGrid, List, X } from 'lucide-react'
 import { deckService } from '@/services/deckService'
@@ -19,6 +20,7 @@ export default function MyDecksPage() {
   const [query,    setQuery]    = useState('')
   const [viewMode, setViewMode] = useState<ViewMode>('grid')
 
+  usePageTitle('My Decks')
   const { data: decks, loading } = useAsync(() => deckService.getMyDecks())
 
   const filtered = (decks ?? []).filter((d) =>
