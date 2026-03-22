@@ -1,0 +1,103 @@
+import type { Achievement } from '@/types'
+
+export const MOCK_ACHIEVEMENTS: Achievement[] = [
+  // Unlocked
+  {
+    id: 'first-deck',
+    title: 'First Steps',
+    description: 'Created your first deck',
+    icon: '🎉',
+    tier: 'bronze',
+    xpReward: 50,
+    unlockedAt: '2025-09-02T10:00:00Z',
+    condition: 'Create 1 deck',
+  },
+  {
+    id: 'week-streak',
+    title: 'Week Warrior',
+    description: 'Studied 7 days in a row',
+    icon: '🔥',
+    tier: 'silver',
+    xpReward: 150,
+    unlockedAt: '2025-09-10T08:00:00Z',
+    condition: 'Maintain a 7-day streak',
+  },
+  {
+    id: 'speed-learner',
+    title: 'Speed Learner',
+    description: 'Completed a study session in under 3 minutes',
+    icon: '⚡',
+    tier: 'bronze',
+    xpReward: 75,
+    unlockedAt: '2025-10-05T14:30:00Z',
+    condition: 'Finish a session in < 3 minutes',
+  },
+  {
+    id: 'night-owl',
+    title: 'Night Owl',
+    description: 'Studied after midnight',
+    icon: '🦉',
+    tier: 'bronze',
+    xpReward: 50,
+    unlockedAt: '2025-11-20T00:42:00Z',
+    condition: 'Complete a session after 00:00',
+  },
+  // Locked
+  {
+    id: 'month-streak',
+    title: 'Monthly Master',
+    description: 'Study every day for 30 days straight',
+    icon: '📅',
+    tier: 'gold',
+    xpReward: 500,
+    condition: 'Maintain a 30-day streak',
+  },
+  {
+    id: 'deck-master',
+    title: 'Deck Master',
+    description: 'Achieve 100% mastery on any deck',
+    icon: '👑',
+    tier: 'gold',
+    xpReward: 300,
+    condition: 'Learn all cards in a deck',
+  },
+  {
+    id: 'top-creator',
+    title: 'Top Creator',
+    description: 'Have a deck with 100+ study sessions',
+    icon: '⭐',
+    tier: 'platinum',
+    xpReward: 1000,
+    condition: 'Your deck reaches 100 study sessions',
+  },
+  {
+    id: 'polyglot',
+    title: 'Polyglot',
+    description: 'Study decks in 3 different languages',
+    icon: '🌐',
+    tier: 'silver',
+    xpReward: 200,
+    condition: 'Study in 3 languages',
+  },
+  {
+    id: 'century',
+    title: 'Century',
+    description: 'Learn 100 cards in a single day',
+    icon: '💯',
+    tier: 'silver',
+    xpReward: 250,
+    condition: 'Learn 100 cards in one day',
+  },
+  {
+    id: 'perfectionist',
+    title: 'Perfectionist',
+    description: 'Score 100% on a quiz with 20+ cards',
+    icon: '🎯',
+    tier: 'gold',
+    xpReward: 400,
+    condition: 'Perfect score on 20+ card quiz',
+  },
+]
+
+export const UNLOCKED_ACHIEVEMENTS = MOCK_ACHIEVEMENTS.filter((a) => !!a.unlockedAt)
+export const LOCKED_ACHIEVEMENTS   = MOCK_ACHIEVEMENTS.filter((a) => !a.unlockedAt)
