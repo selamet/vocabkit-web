@@ -13,6 +13,8 @@ import DashboardPage from '@/pages/DashboardPage'
 import DiscoverPage from '@/pages/DiscoverPage'
 import MyDecksPage from '@/pages/MyDecksPage'
 import DeckDetailPage from '@/pages/DeckDetailPage'
+import CreateDeckPage from '@/pages/deck/CreateDeckPage'
+import EditDeckPage from '@/pages/deck/EditDeckPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 export default function AppRouter() {
@@ -38,8 +40,8 @@ export default function AppRouter() {
           <Route path={ROUTES.DISCOVER} element={<DiscoverPage />} />
           <Route path={ROUTES.MY_DECKS} element={<MyDecksPage />} />
           <Route path={ROUTES.DECK_DETAIL} element={<DeckDetailPage />} />
-          <Route path={ROUTES.CREATE_DECK} element={<div>Create Deck — Step 13</div>} />
-          <Route path={ROUTES.EDIT_DECK} element={<div>Edit Deck — Step 13</div>} />
+          <Route path={ROUTES.CREATE_DECK} element={<CreateDeckPage />} />
+          <Route path={ROUTES.EDIT_DECK}   element={<EditDeckPage />} />
           <Route path={ROUTES.STUDY_FLASHCARDS} element={<div>Flashcards — Step 14</div>} />
           <Route path={ROUTES.STUDY_QUIZ} element={<div>Quiz — Step 15</div>} />
           <Route path={ROUTES.STUDY_MATCH} element={<div>Match — Step 16</div>} />
