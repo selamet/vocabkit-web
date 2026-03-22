@@ -6,6 +6,9 @@ import AuthLayout from '@/layouts/AuthLayout'
 import AppLayout from '@/layouts/AppLayout'
 
 import HomePage from '@/pages/HomePage'
+import SignInPage from '@/pages/auth/SignInPage'
+import SignUpPage from '@/pages/auth/SignUpPage'
+import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
 import DashboardPage from '@/pages/DashboardPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
@@ -21,9 +24,9 @@ export default function AppRouter() {
 
         {/* Auth routes */}
         <Route element={<AuthLayout />}>
-          <Route path={ROUTES.SIGN_IN} element={<div className="text-slate-600">Sign In — Step 8</div>} />
-          <Route path={ROUTES.SIGN_UP} element={<div className="text-slate-600">Sign Up — Step 8</div>} />
-          <Route path={ROUTES.FORGOT_PASSWORD} element={<div className="text-slate-600">Forgot Password — Step 8</div>} />
+          <Route path={ROUTES.SIGN_IN} element={<SignInPage />} />
+          <Route path={ROUTES.SIGN_UP} element={<SignUpPage />} />
+          <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPasswordPage />} />
         </Route>
 
         {/* App routes */}
