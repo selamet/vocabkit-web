@@ -1,9 +1,21 @@
+import HeroSection          from './landing/HeroSection'
+import FeaturesSection      from './landing/FeaturesSection'
+import StudyModesSection    from './landing/StudyModesSection'
+import StatsSection         from './landing/StatsSection'
+import TestimonialsSection  from './landing/TestimonialsSection'
+import PricingPreviewSection from './landing/PricingPreviewSection'
+import CtaSection           from './landing/CtaSection'
+
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <h1 className="font-display text-4xl font-bold text-indigo-600">
-        VocabKit — Coming Soon
-      </h1>
-    </div>
+    <>
+      <HeroSection />
+      <FeaturesSection />
+      <StudyModesSection />
+      <StatsSection />
+      <TestimonialsSection />
+      <PricingPreviewSection />
+      <CtaSection />
+    </>
   )
 }

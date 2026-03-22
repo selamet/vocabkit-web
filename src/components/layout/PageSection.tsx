@@ -6,6 +6,7 @@ interface PageSectionProps {
   className?: string
   containerSize?: 'sm' | 'md' | 'lg' | 'xl' | 'full'
   containerClassName?: string
+  id?: string
 }
 
 export default function PageSection({
@@ -13,9 +14,10 @@ export default function PageSection({
   className,
   containerSize,
   containerClassName,
+  id,
 }: PageSectionProps) {
   return (
-    <section className={cn('py-16 sm:py-20', className)}>
+    <section id={id} className={cn('py-16 sm:py-20', className)}>
       <Container size={containerSize} className={containerClassName}>
         {children}
       </Container>
