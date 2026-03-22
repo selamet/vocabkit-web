@@ -89,6 +89,8 @@ function Spinner({ size }: { size: Size }) {
   const dim = size === 'sm' ? 'size-3.5' : size === 'lg' ? 'size-5' : 'size-4'
   return (
     <svg
+      role="status"
+      aria-label="Loading"
       className={cn('animate-spin', dim)}
       xmlns="http://www.w3.org/2000/svg"
       fill="none"

@@ -92,9 +92,10 @@ export default function QuizPage() {
       <div className="mb-8 flex items-center gap-4">
         <button
           onClick={() => navigate(ROUTES.DECK_DETAIL.replace(':id', deckId!))}
+          aria-label="Exit study session"
           className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 transition-colors"
         >
-          <X size={18} />
+          <X size={18} aria-hidden />
         </button>
         <div className="flex-1">
           <div className="h-2 overflow-hidden rounded-full bg-slate-200">

@@ -58,8 +58,8 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
           <span className="font-display text-lg font-bold text-slate-900">VocabKit</span>
         </Link>
         {onClose && (
-          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 lg:hidden">
-            <X size={18} />
+          <button onClick={onClose} aria-label="Close navigation" className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 lg:hidden">
+            <X size={18} aria-hidden />
           </button>
         )}
       </div>

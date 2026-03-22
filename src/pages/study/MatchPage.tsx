@@ -109,9 +109,10 @@ export default function MatchPage() {
       <div className="mb-6 flex items-center justify-between">
         <button
           onClick={() => navigate(ROUTES.DECK_DETAIL.replace(':id', deckId!))}
+          aria-label="Exit study session"
           className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 transition-colors"
         >
-          <X size={18} />
+          <X size={18} aria-hidden />
         </button>
         <div className="flex items-center gap-2 rounded-full bg-slate-100 px-4 py-1.5 text-sm font-semibold text-slate-600">
           <Timer size={14} className="text-emerald-500" />
@@ -143,6 +144,9 @@ export default function MatchPage() {
                 key={tile.id}
                 layout
                 onClick={() => handleSelect(tile.id)}
+                aria-label={tile.text}
+                aria-pressed={isSelected || tile.matched}
+                aria-disabled={tile.matched}
                 animate={isWrong ? { x: [-4, 4, -4, 4, 0] } : {}}
                 transition={isWrong ? { duration: 0.3 } : {}}
                 className={cn(

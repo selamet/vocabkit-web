@@ -12,6 +12,9 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ label, hint, error, leftIcon, rightIcon, className, id, ...props }, ref) => {
     const inputId = id ?? label?.toLowerCase().replace(/\s+/g, '-')
+    const errorId = inputId ? `${inputId}-error` : undefined
+    const hintId  = inputId ? `${inputId}-hint`  : undefined
+    const describedBy = [error && errorId, !error && hint && hintId].filter(Boolean).join(' ') || undefined
 
     return (
       <div className="flex flex-col gap-1.5">
@@ -22,13 +25,15 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <span className="absolute left-3.5 text-slate-400 pointer-events-none">
+            <span className="absolute left-3.5 text-slate-400 pointer-events-none" aria-hidden>
               {leftIcon}
             </span>
           )}
           <input
             ref={ref}
             id={inputId}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy}
             className={cn(
               'w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400',
               'transition-all duration-150',
@@ -46,8 +51,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             <span className="absolute right-3.5 text-slate-400">{rightIcon}</span>
           )}
         </div>
-        {error && <p className="text-xs text-rose-500">{error}</p>}
-        {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
+        {error && <p id={errorId} role="alert" className="text-xs text-rose-500">{error}</p>}
+        {hint && !error && <p id={hintId} className="text-xs text-slate-400">{hint}</p>}
       </div>
     )
   },

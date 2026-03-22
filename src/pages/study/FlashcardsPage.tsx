@@ -80,9 +80,10 @@ export default function FlashcardsPage() {
       <div className="mb-6 flex items-center gap-4">
         <button
           onClick={() => navigate(ROUTES.DECK_DETAIL.replace(':id', deckId!))}
+          aria-label="Exit study session"
           className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
         >
-          <X size={18} />
+          <X size={18} aria-hidden />
         </button>
 
         {/* Progress bar */}
@@ -101,9 +102,13 @@ export default function FlashcardsPage() {
       {/* Card */}
       <div className="flex flex-1 flex-col items-center justify-center">
         <div
-          className="relative w-full max-w-lg cursor-pointer"
+          role="button"
+          tabIndex={0}
+          aria-label={flipped ? `Back: ${card?.back}` : `Front: ${card?.front}. Press Space or Enter to flip.`}
+          className="relative w-full max-w-lg cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 rounded-3xl"
           style={{ perspective: '1200px' }}
           onClick={handleFlip}
+          onKeyDown={(e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleFlip() } }}
         >
           <motion.div
             animate={{ rotateY: flipped ? 180 : 0 }}
