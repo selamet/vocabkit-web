@@ -1,46 +1,46 @@
 # VocabKit
 
-Kelime ve kavram öğrenmek için aralıklı tekrar destekli flashcard uygulaması. Dört farklı çalışma modu, XP sistemi ve ilerleme takibi ile öğrenmeyi oyunlaştırır.
+A flashcard learning app with spaced repetition, four adaptive study modes, XP progression, and streak tracking.
 
 ---
 
-## Özellikler
+## Features
 
-- **4 Çalışma Modu** — Flashcard (3D çevirme), Quiz (çoktan seçmeli), Match (eşleştirme), Write (yazarak yanıtlama)
-- **Aralıklı Tekrar** — SM-2 tabanlı kart puanlama (Again / Hard / Good / Easy)
-- **XP & Seviye Sistemi** — Doğru cevap başına XP, seviye atlama, streak takibi
-- **Başarımlar** — Bronze / Silver / Gold / Platinum rozet sistemi
-- **Deck Keşfi** — Kategori, dil ve sıralama filtreleriyle topluluk destesi arama
-- **Deck Editörü** — Sürükle-bırak kart sıralama, emoji & renk seçici, canlı önizleme
-- **Profil Sayfası** — Oturum geçmişi, istatistikler, kazanılmış başarımlar
-- **Tam Responsive** — Mobil sidebar drawer, küçük ekran düzeni
-- **Erişilebilirlik** — `aria-*` etiketleri, klavye navigasyonu, focus-visible stilleri
+- **4 Study Modes** — Flashcard (3D flip), Quiz (multiple choice), Match (tile pairing), Write (free-text answer)
+- **Spaced Repetition** — SM-2 card rating: Again / Hard / Good / Easy
+- **XP & Leveling** — XP per correct answer, level progression, daily streak tracking
+- **Achievements** — Bronze / Silver / Gold / Platinum badge system
+- **Deck Discovery** — Community deck search with category, language, and sort filters
+- **Deck Editor** — Drag-to-reorder cards, emoji & color picker, live preview
+- **Profile Page** — Session history, study stats, earned achievements
+- **Fully Responsive** — Mobile sidebar drawer, adaptive layouts across all breakpoints
+- **Accessible** — `aria-*` attributes, keyboard navigation, focus-visible styles throughout
 
 ---
 
-## Teknoloji Yığını
+## Tech Stack
 
-| Katman | Teknoloji |
+| Layer | Technology |
 |---|---|
 | UI Framework | React 19 + TypeScript |
 | Build Tool | Vite 8 |
-| Stil | Tailwind CSS v4 (`@theme` token sistemi) |
-| Animasyon | Framer Motion v12 |
+| Styling | Tailwind CSS v4 (`@theme` design token system) |
+| Animation | Framer Motion v12 |
 | State | Zustand v5 |
 | Routing | React Router v7 |
-| İkonlar | Lucide React |
-| Yardımcılar | clsx + tailwind-merge |
-| Font | Outfit (display) + DM Sans (body) |
+| Icons | Lucide React |
+| Utilities | clsx + tailwind-merge |
+| Fonts | Outfit (display) + DM Sans (body) |
 
 ---
 
-## Başlangıç
+## Getting Started
 
 ```bash
-# Bağımlılıkları kur
+# Install dependencies
 npm install
 
-# Geliştirme sunucusunu başlat
+# Start dev server
 npm run dev
 
 # Production build
@@ -52,7 +52,7 @@ npm run lint
 
 ---
 
-## Proje Yapısı
+## Project Structure
 
 ```
 src/
@@ -63,7 +63,7 @@ src/
 ├── constants/           # routes.ts, theme.ts
 ├── hooks/               # useAsync, useDebounce, usePageTitle, useScrollToTop
 ├── layouts/             # PublicLayout, AuthLayout, AppLayout
-├── mock/                # Geliştirme için sahte veri (decks, cards, users...)
+├── mock/                # Development mock data (decks, cards, users...)
 ├── pages/
 │   ├── auth/            # SignIn, SignUp, ForgotPassword
 │   ├── dashboard/       # WelcomeSection, ContinueStudying, XpLevelCard...
@@ -79,65 +79,65 @@ src/
 
 ---
 
-## Backend Entegrasyonu
+## Backend Integration
 
-Uygulama şu an mock verilerle çalışmaktadır. Gerçek bir API'ya bağlamak için:
+The app currently runs on mock data. To connect a real API:
 
-1. `.env.example` dosyasını `.env.local` olarak kopyala
-2. `VITE_API_URL` değişkenine API base URL'ini yaz
-3. `src/services/` altındaki her serviste mock veriyi `http.get/post/patch/delete` çağrılarıyla değiştir
+1. Copy `.env.example` to `.env.local`
+2. Set `VITE_API_URL` to your API base URL
+3. In each file under `src/services/`, replace the mock return values with `http.get/post/patch/delete` calls
 
 ```bash
 cp .env.example .env.local
 # VITE_API_URL=http://localhost:3000/api
 ```
 
-Her servis dosyası `// TODO(backend):` açıklaması ile hangi endpoint'e bağlanması gerektiğini belirtir:
+Every service method is annotated with a `// TODO(backend):` comment indicating the corresponding endpoint:
 
 ```ts
-// Örnek: src/services/deckService.ts
+// src/services/deckService.ts
 async getAll(): Promise<Deck[]> {
-  await delay(400)           // ← kaldır
-  return MOCK_DECKS          // ← return http.get<Deck[]>('/decks') ile değiştir
+  await delay(400)           // ← remove
+  return MOCK_DECKS          // ← replace with: return http.get<Deck[]>('/decks')
 },
 ```
 
 ---
 
-## Ortam Değişkenleri
+## Environment Variables
 
-| Değişken | Açıklama | Varsayılan |
+| Variable | Description | Default |
 |---|---|---|
-| `VITE_API_URL` | Backend API base URL | `""` (mock mod) |
+| `VITE_API_URL` | Backend API base URL | `""` (mock mode) |
 
 ---
 
-## Sayfalar
+## Pages
 
-| Sayfa | Yol | Açıklama |
+| Page | Path | Description |
 |---|---|---|
-| Ana Sayfa | `/` | Landing — hero, özellikler, çalışma modu önizlemeleri |
-| Fiyatlandırma | `/pricing` | Ücretsiz vs Pro karşılaştırması, SSS |
-| Giriş | `/sign-in` | E-posta + şifre |
-| Kayıt | `/sign-up` | Şifre güç göstergesi |
-| Şifremi Unuttum | `/forgot-password` | Başarı animasyonlu sıfırlama ekranı |
-| Dashboard | `/dashboard` | Devam et, desteler, öneriler, XP kartı |
-| Keşfet | `/discover` | Debounce arama, kategori/dil filtreleri |
-| Destelerim | `/my-decks` | Grid/liste toggle, Tabs, anlık arama |
-| Deste Detayı | `/decks/:id` | Kart listesi, ilerleme, çalışma modu butonları |
-| Deste Oluştur | `/decks/new` | Form + sürükle-bırak kart editörü |
-| Deste Düzenle | `/decks/:id/edit` | Mevcut kart ve meta verisi düzenleme |
-| Flashcard | `/study/:id/flashcards` | 3D çevirme, SM-2 puanlama |
-| Quiz | `/study/:id/quiz` | Çoktan seçmeli, otomatik ilerleme |
-| Match | `/study/:id/match` | Eşleştirme oyunu, zamanlayıcı |
-| Write | `/study/:id/write` | Serbest metin girişi, normalize karşılaştırma |
-| Profil | `/profile` | İstatistikler, oturum geçmişi, başarımlar |
-| 404 | `*` | Animasyonlu bulunamadı sayfası |
+| Home | `/` | Landing — hero, features, study mode previews |
+| Pricing | `/pricing` | Free vs Pro comparison, FAQ accordion |
+| Sign In | `/sign-in` | Email + password login |
+| Sign Up | `/sign-up` | Registration with password strength indicator |
+| Forgot Password | `/forgot-password` | Animated reset success screen |
+| Dashboard | `/dashboard` | Continue studying, my decks, recommendations, XP card |
+| Discover | `/discover` | Debounced search, category/language/sort filters |
+| My Decks | `/my-decks` | Grid/list toggle, tabs by visibility, instant search |
+| Deck Detail | `/decks/:id` | Card list, progress block, study mode buttons |
+| Create Deck | `/decks/new` | Metadata form + drag-to-reorder card editor |
+| Edit Deck | `/decks/:id/edit` | Edit existing cards and deck metadata |
+| Flashcards | `/study/:id/flashcards` | 3D flip, SM-2 rating buttons |
+| Quiz | `/study/:id/quiz` | Multiple choice with randomized distractors |
+| Match | `/study/:id/match` | Tile pairing game with live timer |
+| Write | `/study/:id/write` | Free-text input with normalized comparison |
+| Profile | `/profile` | Stats, session history, achievements grid |
+| 404 | `*` | Animated not-found page |
 
 ---
 
-## Geliştirme Notları
+## Development Notes
 
-- Auth store başlangıçta mock kullanıcıyla giriş yapılmış durumda — tüm uygulama sayfaları direkt erişilebilir
-- `src/mock/` dizini sadece geliştirme içindir; backend entegrasyonunda kaldırılabilir
-- `src/services/http.ts` içindeki `delay()` fonksiyonu ağ gecikmesini simüle eder
+- The auth store starts in an authenticated state with a mock user — all app pages are directly accessible during development
+- The `src/mock/` directory is dev-only and can be removed when connecting a real backend
+- `delay()` in `src/services/http.ts` simulates network latency; remove it when switching to real API calls
