@@ -19,6 +19,8 @@ import FlashcardsPage from '@/pages/study/FlashcardsPage'
 import QuizPage from '@/pages/study/QuizPage'
 import MatchPage from '@/pages/study/MatchPage'
 import WritePage from '@/pages/study/WritePage'
+import ProfilePage from '@/pages/ProfilePage'
+import PricingPage from '@/pages/PricingPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 export default function AppRouter() {
@@ -28,7 +30,7 @@ export default function AppRouter() {
         {/* Public routes */}
         <Route element={<PublicLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
-          <Route path={ROUTES.PRICING} element={<div className="p-8">Pricing — Step 19</div>} />
+          <Route path={ROUTES.PRICING} element={<PricingPage />} />
         </Route>
 
         {/* Auth routes */}
@@ -50,7 +52,7 @@ export default function AppRouter() {
           <Route path={ROUTES.STUDY_QUIZ}  element={<QuizPage />} />
           <Route path={ROUTES.STUDY_MATCH} element={<MatchPage />} />
           <Route path={ROUTES.STUDY_WRITE} element={<WritePage />} />
-          <Route path={ROUTES.PROFILE} element={<div>Profile — Step 18</div>} />
+          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
         </Route>
 
         <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
