@@ -1,0 +1,48 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { ROUTES } from '@/constants/routes'
+
+import PublicLayout from '@/layouts/PublicLayout'
+import AuthLayout from '@/layouts/AuthLayout'
+import AppLayout from '@/layouts/AppLayout'
+
+import HomePage from '@/pages/HomePage'
+import DashboardPage from '@/pages/DashboardPage'
+import NotFoundPage from '@/pages/NotFoundPage'
+
+export default function AppRouter() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public routes */}
+        <Route element={<PublicLayout />}>
+          <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.PRICING} element={<div className="p-8">Pricing — Step 19</div>} />
+        </Route>
+
+        {/* Auth routes */}
+        <Route element={<AuthLayout />}>
+          <Route path={ROUTES.SIGN_IN} element={<div className="text-slate-600">Sign In — Step 8</div>} />
+          <Route path={ROUTES.SIGN_UP} element={<div className="text-slate-600">Sign Up — Step 8</div>} />
+          <Route path={ROUTES.FORGOT_PASSWORD} element={<div className="text-slate-600">Forgot Password — Step 8</div>} />
+        </Route>
+
+        {/* App routes */}
+        <Route element={<AppLayout />}>
+          <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
+          <Route path={ROUTES.DISCOVER} element={<div>Discover — Step 10</div>} />
+          <Route path={ROUTES.MY_DECKS} element={<div>My Decks — Step 11</div>} />
+          <Route path={ROUTES.DECK_DETAIL} element={<div>Deck Detail — Step 12</div>} />
+          <Route path={ROUTES.CREATE_DECK} element={<div>Create Deck — Step 13</div>} />
+          <Route path={ROUTES.EDIT_DECK} element={<div>Edit Deck — Step 13</div>} />
+          <Route path={ROUTES.STUDY_FLASHCARDS} element={<div>Flashcards — Step 14</div>} />
+          <Route path={ROUTES.STUDY_QUIZ} element={<div>Quiz — Step 15</div>} />
+          <Route path={ROUTES.STUDY_MATCH} element={<div>Match — Step 16</div>} />
+          <Route path={ROUTES.STUDY_WRITE} element={<div>Write — Step 17</div>} />
+          <Route path={ROUTES.PROFILE} element={<div>Profile — Step 18</div>} />
+        </Route>
+
+        <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
+      </Routes>
+    </BrowserRouter>
+  )
+}
