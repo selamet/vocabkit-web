@@ -33,7 +33,7 @@ export default function QuizPage() {
   const [results,  setResults]  = useState<CardResult[]>([])
   const [done,     setDone]     = useState(false)
   const [session,  setSession]  = useState<Awaited<ReturnType<typeof studyService.completeSession>> | null>(null)
-  const [startAt]               = useState(Date.now())
+  const [startAt]               = useState(() => Date.now())
 
   const card    = cards?.[index]
   const total   = cards?.length ?? 0

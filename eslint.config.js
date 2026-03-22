@@ -23,6 +23,13 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
+      // Allow _-prefixed params to signal intentionally unused args
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+      // setSearching(true) at effect start is a standard loading-flag pattern
+      'react-hooks/set-state-in-effect': 'warn',
     },
   },
 )

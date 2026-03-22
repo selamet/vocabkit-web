@@ -29,7 +29,7 @@ export default function WritePage() {
   const [results, setResults] = useState<CardResult[]>([])
   const [done,    setDone]    = useState(false)
   const [session, setSession] = useState<Awaited<ReturnType<typeof studyService.completeSession>> | null>(null)
-  const [startAt]             = useState(Date.now())
+  const [startAt]             = useState(() => Date.now())
   const inputRef              = useRef<HTMLInputElement>(null)
 
   const card    = cards?.[index]
@@ -129,7 +129,7 @@ export default function WritePage() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') checked ? handleNext() : handleCheck()
+                if (e.key === 'Enter') { if (checked) handleNext(); else handleCheck() }
               }}
               disabled={checked}
               placeholder="Type your answer…"

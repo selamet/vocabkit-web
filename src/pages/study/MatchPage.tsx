@@ -43,7 +43,6 @@ export default function MatchPage() {
   const [done,      setDone]      = useState(false)
   const [session,   setSession]   = useState<Awaited<ReturnType<typeof studyService.completeSession>> | null>(null)
   const [errors,    setErrors]    = useState(0)
-  const [_startAt]                = useState(Date.now())
 
   useEffect(() => {
     if (cards) { setTiles(buildTiles(cards)); setRunning(true) }
