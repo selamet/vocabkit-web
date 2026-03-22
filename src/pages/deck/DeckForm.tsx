@@ -116,13 +116,14 @@ export default function DeckForm({ initialDeck, initialCards, mode }: DeckFormPr
         <div className="flex items-center gap-2">
           <button
             onClick={() => setPreviewOpen((v) => !v)}
-            className="flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:border-slate-300 transition-colors"
+            className="hidden items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:border-slate-300 transition-colors sm:flex"
           >
             {previewOpen ? <EyeOff size={14} /> : <Eye size={14} />}
             Preview
           </button>
           <Button onClick={handleSave} loading={saving} leftIcon={<Save size={14} />} size="sm">
-            {mode === 'create' ? 'Create deck' : 'Save changes'}
+            <span className="hidden sm:inline">{mode === 'create' ? 'Create deck' : 'Save changes'}</span>
+            <span className="sm:hidden">Save</span>
           </Button>
         </div>
       </div>

@@ -167,14 +167,14 @@ export default function FlashcardsPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2 }}
-              className="mt-6 flex gap-3"
+              className="mt-6 flex flex-wrap justify-center gap-2 sm:gap-3"
             >
               {RATINGS.map((r) => (
                 <button
                   key={r.value}
                   onClick={() => handleRate(r.value)}
                   className={cn(
-                    'flex flex-col items-center gap-0.5 rounded-2xl px-5 py-3 text-sm font-semibold transition-all active:scale-95',
+                    'flex flex-col items-center gap-0.5 rounded-2xl px-4 py-3 text-sm font-semibold transition-all active:scale-95 sm:px-5',
                     r.color,
                   )}
                 >

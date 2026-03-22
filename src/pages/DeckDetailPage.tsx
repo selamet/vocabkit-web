@@ -260,9 +260,9 @@ export default function DeckDetailPage() {
                   <span className="w-5 shrink-0 text-xs font-medium text-slate-300">
                     {card.position}
                   </span>
-                  <div className="flex flex-1 gap-4">
-                    <p className="flex-1 text-sm font-medium text-slate-800">{card.front}</p>
-                    <p className="flex-1 text-sm text-slate-500">{card.back}</p>
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:gap-4">
+                    <p className="flex-1 text-sm font-medium text-slate-800 truncate sm:truncate-none">{card.front}</p>
+                    <p className="flex-1 text-sm text-slate-500 truncate sm:truncate-none">{card.back}</p>
                   </div>
                   <span className={cn(
                     'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium',
