@@ -10,6 +10,7 @@ import SignInPage from '@/pages/auth/SignInPage'
 import SignUpPage from '@/pages/auth/SignUpPage'
 import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
 import DashboardPage from '@/pages/DashboardPage'
+import DiscoverPage from '@/pages/DiscoverPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 
 export default function AppRouter() {
@@ -32,7 +33,7 @@ export default function AppRouter() {
         {/* App routes */}
         <Route element={<AppLayout />}>
           <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
-          <Route path={ROUTES.DISCOVER} element={<div>Discover — Step 10</div>} />
+          <Route path={ROUTES.DISCOVER} element={<DiscoverPage />} />
           <Route path={ROUTES.MY_DECKS} element={<div>My Decks — Step 11</div>} />
           <Route path={ROUTES.DECK_DETAIL} element={<div>Deck Detail — Step 12</div>} />
           <Route path={ROUTES.CREATE_DECK} element={<div>Create Deck — Step 13</div>} />
